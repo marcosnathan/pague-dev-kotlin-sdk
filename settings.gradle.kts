@@ -11,4 +11,5 @@ plugins {
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 include(":docs")
+include(":core")
 rootProject.name = "pague-dev-kotlin-sdk"

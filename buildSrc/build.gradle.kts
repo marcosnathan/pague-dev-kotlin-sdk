@@ -4,7 +4,8 @@ plugins {
     `kotlin-dsl`
 }
 
-group = "com.github.marcosnathan.paguedev.buildlogic"
+group = "com.github.marcosnathan.paguedev.buildSrc"
+
 java {
     sourceCompatibility = JavaVersion.VERSION_17
     targetCompatibility = JavaVersion.VERSION_17
@@ -17,7 +18,7 @@ kotlin {
 }
 
 dependencies {
-    implementation(libs.kotlinGradlePlugin)
+    implementation(libs.kotlin.gradle.plugin)
     implementation(libs.dokka.gradle.plugin)
 }
 
