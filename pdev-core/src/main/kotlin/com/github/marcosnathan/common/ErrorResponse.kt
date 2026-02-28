@@ -9,6 +9,6 @@ data class ErrorResponse(
     val error: String,
     val message: String,
     val timestamp: String,
-    val details: Map<String, JsonElement>,
-    val traceId: String,
+    val details: Map<String, JsonElement>? = null,
+    val traceId: String? = null,
 )

@@ -1,5 +1,7 @@
 package com.github.marcosnathan.pix
 
+import com.github.marcosnathan.common.ErrorResponse
+import com.github.marcosnathan.exception.PDevException
 import com.github.marcosnathan.mockEngine
 import com.github.marcosnathan.mockedHttpClient
 import io.ktor.http.HttpStatusCode
@@ -52,6 +54,36 @@ class PixResourceTest {
                 customer = createQrCodeBody.customer
             )
         }
+    }
+
+    @Test
+    fun `returns error on invalid data`() {
+        val errorResponse = ErrorResponse(
+            statusCode = 400,
+            error = "BadRequest",
+            message = "amount must be a positive integer",
+            timestamp = "2025-12-15T22:00:00.000Z",
+            details = emptyMap(),
+        )
+
+        val pixResource = pixResourceMock(
+            response = errorResponse,
+            httpStatusCode = HttpStatusCode.BadRequest,
+        )
+
+        val response = runBlocking {
+            pixResource.createStaticQrCode(
+                CreateStaticQrCodeBody(
+                    amount = -10F,
+                    description = "Pagamento na loja"
+                )
+            )
+        }
+        val error = response.exceptionOrNull() as PDevException
+        val data = response.getOrNull()
+        assertNull(data)
+        assertNotNull(error)
+        assertEquals(errorResponse, error.errorResponse)
     }
 
     
