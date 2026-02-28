@@ -11,14 +11,28 @@ import io.ktor.client.plugins.logging.*
 import io.ktor.serialization.kotlinx.json.*
 
 class PDevClient(
+    /**
+     * Pague.dev API Key
+     */
     apiKey: String,
+
+    /**
+     * The HTTP engine used for making network requests
+     */
     engine: HttpClientEngine = CIO.create(),
+
+    /**
+     * Http client configuration options for the client
+     */
     httpClientOptions: HttpClientOptions = HttpClientOptions(),
 ) {
     init {
         require(apiKey.isNotBlank()) { "API key must not be blank" }
     }
 
+    /**
+     * Initialize the Http client
+     */
     private val httpClient = HttpClient(engine) {
         install(ContentNegotiation) {
             json()
@@ -39,5 +53,8 @@ class PDevClient(
         }
     }
 
+    /**
+     * Handle Pix operations within The Pague.dev API
+     */
     val pix = PixResource(httpClient)
 }

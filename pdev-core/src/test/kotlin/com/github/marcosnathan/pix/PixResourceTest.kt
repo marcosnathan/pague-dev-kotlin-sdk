@@ -31,7 +31,7 @@ class PixResourceTest {
     }
 
     @Test
-    fun `it should a PIX charge`() {
+    fun `it should create a PIX charge`() {
         val pixResource = pixResourceMock(
             response = pixChargeResponse
         )
