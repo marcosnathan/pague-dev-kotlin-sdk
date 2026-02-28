@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.pague.dev.jvm.library)
     alias(libs.plugins.kotlin.plugin.serialization)
     alias(libs.plugins.pague.dev.maven.publish)
+    alias(libs.plugins.pague.dev.dokka)
 }
 
 dependencies {
