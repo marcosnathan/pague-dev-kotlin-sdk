@@ -39,5 +39,9 @@ gradlePlugin {
             id = libs.plugins.pague.dev.jvm.library.get().pluginId
             implementationClass = "JvmLibraryConventionPlugin"
         }
+        register("mavenPublish") {
+            id = libs.plugins.pague.dev.maven.publish.get().pluginId
+            implementationClass = "MavenPublishConventionPlugin"
+        }
     }
 }

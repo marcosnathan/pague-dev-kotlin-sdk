@@ -32,4 +32,5 @@ dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
 #Plugins defined by this project
 pague-dev-dokka = { id = "pague.dev.dokka" }
 pague-dev-jvm-library = { id = "pague.dev.jvm.library"}
+pague-dev-maven-publish = { id = "pague.dev.maven.publish"}
 
